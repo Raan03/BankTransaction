@@ -6,6 +6,9 @@
   <Folder Name="/src/2. Bank.Transaction/">
     <Project Path="src/Bank.Transaction/Bank.Transaction.Api/Bank.Transaction.Api.csproj" />
   </Folder>
+  <Folder Name="/src/3. Bank.Balance/">
+    <Project Path="src/Bank.Balance/Bank.Balance.Api/Bank.Balance.Api.csproj" />
+  </Folder>
   <Folder Name="/src/4. Bank.Transfer/" />
   <Folder Name="/src/5. Bank.Notification/" />
   <Project Path="docker-compose.dcproj">

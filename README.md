@@ -26,7 +26,7 @@ CREATE DATABASE [sqlserver-balance-belgiumcentral]
 GO
 USE [sqlserver-balance-belgiumcentral]
 GO
-CREATE TABLE [Balance](
+CREATE TABLE [Balances](
  Id INT Identity (1,1) PRIMARY KEY,
  CorrelationId NVARCHAR(50) NOT NULL,
  BalanceDate DateTime NOT NULL,
@@ -34,6 +34,6 @@ CREATE TABLE [Balance](
  CustomerId INT NOT NULL
 )
 GO
-INSERT INTO [Balance](CorrelationId, BalanceDate, CurrentState, CustomerId)
+INSERT INTO [Balances](CorrelationId, BalanceDate, CurrentState, CustomerId)
 VALUES (NEWID(), GETDATE(), 'Approved', 1)
 GO

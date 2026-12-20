@@ -10,6 +10,12 @@ services:
     build:
       context: .
       dockerfile: src/Bank.Transaction/Bank.Transaction.Api/Dockerfile
+
+  bank.balance.api:
+    image: ${DOCKER_REGISTRY-}bankbalanceapi
+    build:
+      context: .
+      dockerfile: src/Bank.Balance/Bank.Balance.Api/Dockerfile
   
   bankgatewaymssql:
     image: "mcr.microsoft.com/mssql/server"
