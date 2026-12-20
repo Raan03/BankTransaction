@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/secret.txt
+/.terraform/providers/registry.terraform.io/hashicorp/azurerm/4.81.0/windows_amd64
+/.terraform.lock.hcl
+/terraform.tfstate
+/terraform.tfstate.backup
