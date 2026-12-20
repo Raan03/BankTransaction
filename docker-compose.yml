@@ -1,0 +1,45 @@
+services:
+  bank.gateway.api:
+    image: ${DOCKER_REGISTRY-}bankgatewayapi
+    build:
+      context: .
+      dockerfile: src/Bank.Gateway/Bank.Gateway.Api/Dockerfile
+
+  bank.transaction.api:
+    image: ${DOCKER_REGISTRY-}banktransactionapi
+    build:
+      context: .
+      dockerfile: src/Bank.Transaction/Bank.Transaction.Api/Dockerfile
+  
+  bankgatewaymssql:
+    image: "mcr.microsoft.com/mssql/server"
+    container_name: "mssql-bankgateway"
+    hostname: mssql-bankgateway
+    environment: 
+      - SA_PASSWORD=Test123!
+      - ACCEPT_EULA=Y
+    restart: unless-stopped
+    ports:
+      - "1000:1433"
+
+  transactionmssql:
+    image: "mcr.microsoft.com/mssql/server"
+    container_name: "mssql-transaction"
+    hostname: mssql-transaction
+    environment: 
+      - SA_PASSWORD=Test123!
+      - ACCEPT_EULA=Y
+    restart: unless-stopped
+    ports:
+      - "2000:1433"
+
+  balancemssql:
+    image: "mcr.microsoft.com/mssql/server"
+    container_name: "mssql-balance"
+    hostname: mssql-balance
+    environment: 
+      - SA_PASSWORD=Test123!
+      - ACCEPT_EULA=Y
+    restart: unless-stopped
+    ports:
+      - "3000:1433"
