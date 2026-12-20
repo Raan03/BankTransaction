@@ -16,6 +16,12 @@ services:
     build:
       context: .
       dockerfile: src/Bank.Balance/Bank.Balance.Api/Dockerfile
+
+  bank.transfer.api:
+    image: ${DOCKER_REGISTRY-}banktransferapi
+    build:
+      context: .
+      dockerfile: src/Bank.transfer/Bank.transfer.Api/Dockerfile
   
   bankgatewaymssql:
     image: "mcr.microsoft.com/mssql/server"
@@ -49,3 +55,14 @@ services:
     restart: unless-stopped
     ports:
       - "3000:1433"
+  
+  transfermssql:
+    image: "mcr.microsoft.com/mssql/server"
+    container_name: "mssql-transfer"
+    hostname: mssql-transfer
+    environment: 
+      - SA_PASSWORD=Test123!
+      - ACCEPT_EULA=Y
+    restart: unless-stopped
+    ports:
+      - "4000:1433"
