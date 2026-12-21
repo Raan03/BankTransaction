@@ -7,7 +7,8 @@
       },
       "dotnetRunMessages": true,
       "applicationUrl": "http://localhost:5109/",
-      "launchUrl": "transaction"
+      "launchUrl": "transaction",
+      "launchBrowser": true
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",

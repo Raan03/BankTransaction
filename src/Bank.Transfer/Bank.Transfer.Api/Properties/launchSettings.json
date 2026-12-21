@@ -6,15 +6,9 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://localhost:5254"
-    },
-    "https": {
-      "commandName": "Project",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      },
-      "dotnetRunMessages": true,
-      "applicationUrl": "https://localhost:7230;http://localhost:5254"
+      "applicationUrl": "http://localhost:5254",
+      "launchBrowser": true,
+      "launchUrl": "transfer"
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",

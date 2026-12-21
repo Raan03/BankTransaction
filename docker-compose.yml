@@ -1,28 +1,79 @@
+networks:
+  default:
+    external: false
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.16.238.0/24"
 services:
   bank.gateway.api:
     image: ${DOCKER_REGISTRY-}bankgatewayapi
     build:
       context: .
-      dockerfile: src/Bank.Gateway/Bank.Gateway.Api/Dockerfile
+      dockerfile: src/Bank.Gateway/Bank.Gateway.Api/Dockerfile 
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_URLS=http://*:5000
+    networks:
+      - default
 
   bank.transaction.api:
     image: ${DOCKER_REGISTRY-}banktransactionapi
     build:
       context: .
       dockerfile: src/Bank.Transaction/Bank.Transaction.Api/Dockerfile
+    depends_on: 
+      - transactionmssql
+    ports:
+      - "5100:5100"
+    environment:
+      - ASPNETCORE_URLS=http://*:5100
+    networks:
+      - default
 
   bank.balance.api:
     image: ${DOCKER_REGISTRY-}bankbalanceapi
     build:
       context: .
       dockerfile: src/Bank.Balance/Bank.Balance.Api/Dockerfile
+    depends_on: 
+      - balancemssql
+    ports:
+      - "5200:5200"
+    environment:
+      - ASPNETCORE_URLS=http://*:5200
+    networks:
+      - default
 
   bank.transfer.api:
     image: ${DOCKER_REGISTRY-}banktransferapi
     build:
       context: .
       dockerfile: src/Bank.transfer/Bank.transfer.Api/Dockerfile
-  
+    depends_on: 
+      - transfermssql
+    ports:
+      - "5300:5300"
+    environment:
+      - ASPNETCORE_URLS=http://*:5300
+    networks:
+      - default
+ 
+  bank.notification.api:
+    image: ${DOCKER_REGISTRY-}banknotificationapi
+    build:
+      context: .
+      dockerfile: src/Bank.notification/Bank.notification.Api/Dockerfile
+    depends_on: 
+      - cosmosdb
+    ports:
+      - "5400:5400"
+    environment:
+      - ASPNETCORE_URLS=http://*:5400
+    networks:
+      - default
+
   bankgatewaymssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-bankgateway"
@@ -33,7 +84,9 @@ services:
     restart: unless-stopped
     ports:
       - "1000:1433"
-
+    networks:
+      - default
+      
   transactionmssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-transaction"
@@ -44,6 +97,8 @@ services:
     restart: unless-stopped
     ports:
       - "2000:1433"
+    networks:
+      - default
 
   balancemssql:
     image: "mcr.microsoft.com/mssql/server"
@@ -55,7 +110,9 @@ services:
     restart: unless-stopped
     ports:
       - "3000:1433"
-  
+    networks:
+      - default
+       
   transfermssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-transfer"
@@ -66,3 +123,40 @@ services:
     restart: unless-stopped
     ports:
       - "4000:1433"
+    networks:
+      - default
+       
+  cosmosdb:
+    restart: always
+    container_name: "azure-cosmos-emulator-latest"
+    hostname: "azurecosmosemulator"
+    image: "mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest"
+    mem_limit: 4GB
+    tty: true
+    ports:
+      - "8081:8081" # Data Explorer
+      - "8900:8900"
+      - "8901:8901"
+      - "8902:8902"
+      - "10250:10250"
+      - "10251:10251"
+      - "10252:10252"
+      - "10253:10253"
+      - "10254:10254"
+      - "10255:10255"
+      - "10256:10256"
+      - "10350:10350"
+    expose:
+      - "8081"
+    environment:
+      - AZURE_COSMOS_EMULATOR_PARTITION_COUNT=11
+      - AZURE_COSMOS_EMULATOR_ENABLE_DATA_PERSISTENCE=true
+      - AZURE_COSMOS_EMULATOR_IP_ADDRESS_OVERRIDE=127.0.0.1
+    volumes:
+      - cosmosdb-dog_adopter_console-data:/var/lib/cosmosdb
+    networks:
+      default:
+        ipv4_address: 172.16.238.246
+
+volumes:
+  cosmosdb-dog_adopter_console-data:
