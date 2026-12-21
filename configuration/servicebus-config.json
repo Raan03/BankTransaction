@@ -1,0 +1,370 @@
+{
+    "UserConfig": {
+        "Namespaces": [
+            {
+                "Name": "rg-transfer-belgiumcentral",
+                "Queues": [
+                    {
+                        "Name": "queue.1",
+                        "Properties": {
+                            "DeadLetteringOnMessageExpiration": false,
+                            "DefaultMessageTimeToLive": "PT1H",
+                            "DuplicateDetectionHistoryTimeWindow": "PT20S",
+                            "ForwardDeadLetteredMessagesTo": "",
+                            "ForwardTo": "",
+                            "LockDuration": "PT1M",
+                            "MaxDeliveryCount": 10,
+                            "RequiresDuplicateDetection": false,
+                            "RequiresSession": false
+                        }
+                    }
+                ],
+                "Topics": [
+                    {
+                        "Name": "bank-transfer",
+                        "Properties": {
+                            "DefaultMessageTimeToLive": "PT1H",
+                            "DuplicateDetectionHistoryTimeWindow": "PT20S",
+                            "RequiresDuplicateDetection": false
+                        },
+                        "Subscriptions": [
+                            {
+                                "Name": "balance-confirmed",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "balance-confirmed",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "balance-confirmed",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "balance-failed",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "balance-failed",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "balance-failed",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "balance-initiated",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "balance-initiated",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "balance-initiated",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transaction-completed",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transaction-completed",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transaction-completed",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transaction-failed",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transaction-failed",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transaction-failed",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transaction-initiated",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transaction-initiated",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transaction-initiated",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transfer-confirmed",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transfer-confirmed",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transfer-confirmed",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transfer-confirmed-balance",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transfer-confirmed-balance",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transfer-confirmed-balance",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transfer-failed",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transfer-failed",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transfer-failed",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transfer-failed-balance",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transfer-failed-balance",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transfer-failed-balance",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "Name": "transfer-initiated",
+                                "Properties": {
+                                    "DeadLetteringOnMessageExpiration": false,
+                                    "DefaultMessageTimeToLive": "PT1H",
+                                    "LockDuration": "PT1M",
+                                    "MaxDeliveryCount": 10,
+                                    "ForwardDeadLetteredMessagesTo": "",
+                                    "ForwardTo": "",
+                                    "RequiresSession": false
+                                },
+                                "Rules": [
+                                    {
+                                        "Name": "transfer-initiated",
+                                        "Properties": {
+                                            "FilterType": "Correlation",
+                                            "CorrelationFilter": {
+                                                "ContentType": "application/text",
+                                                "CorrelationId": "id1",
+                                                "Label": "transfer-initiated",
+                                                "MessageId": "msgid1",
+                                                "ReplyTo": "someQueue",
+                                                "ReplyToSessionId": "sessionId",
+                                                "SessionId": "session1",
+                                                "To": "xyz"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "Logging": {
+            "Type": "File"
+        }
+    }
+}

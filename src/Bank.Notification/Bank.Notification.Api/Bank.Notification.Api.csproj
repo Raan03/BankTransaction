@@ -19,7 +19,7 @@
     <Folder Include="Application\External\" />
     <Folder Include="Application\Features\" />
     <Folder Include="External\" />
-    <Folder Include=".en\" />
+    <Folder Include=".env\" />
   </ItemGroup>
 
 </Project>
