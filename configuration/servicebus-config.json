@@ -46,13 +46,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "balance-confirmed",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "balance-confirmed"
                                             }
                                         }
                                     }
@@ -76,13 +70,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "balance-failed",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "balance-failed"
                                             }
                                         }
                                     }
@@ -106,13 +94,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "balance-initiated",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "balance-initiated"
                                             }
                                         }
                                     }
@@ -136,13 +118,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transaction-completed",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transaction-completed"
                                             }
                                         }
                                     }
@@ -166,13 +142,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transaction-failed",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transaction-failed"
                                             }
                                         }
                                     }
@@ -220,13 +190,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transfer-confirmed",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transfer-confirmed"
                                             }
                                         }
                                     }
@@ -250,13 +214,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transfer-confirmed-balance",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transfer-confirmed-balance"
                                             }
                                         }
                                     }
@@ -280,13 +238,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transfer-failed",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transfer-failed"
                                             }
                                         }
                                     }
@@ -310,13 +262,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transfer-failed-balance",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transfer-failed-balance"
                                             }
                                         }
                                     }
@@ -340,13 +286,7 @@
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
                                                 "ContentType": "application/json",
-                                                "CorrelationId": "id1",
-                                                "Label": "transfer-initiated",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "Label": "transfer-initiated"
                                             }
                                         }
                                     }

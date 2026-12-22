@@ -23,13 +23,13 @@ resource "azurerm_resource_group" "rg" {
 }
 
 # #MS Api Gateway
-# resource "azurerm_service_plan" "plan_apigateway" {
-#     name                = "plan-apigateway-belgiumcentral"
-#     location            = azurerm_resource_group.rg.location
-#     resource_group_name = azurerm_resource_group.rg.name
-#     os_type             = "Linux"
-#     sku_name            = "F1" # keep it free for testing
-# }
+ resource "azurerm_service_plan" "plan_apigateway" {
+     name                = "plan-apigateway-belgiumcentral"
+     location            = azurerm_resource_group.rg.location
+     resource_group_name = azurerm_resource_group.rg.name
+     os_type             = "Linux"
+     sku_name            = "F1" # keep it free for testing
+ }
 
 # resource "azurerm_linux_web_app" "appservice-apigateway"{
 #     name = "appserv-transaction-belgiumcentral"
@@ -211,25 +211,25 @@ resource "azurerm_storage_account" "storage_account_function" {
 }
 
 # Azure function
-resource "azurerm_service_plan" "plan_deadletter" {
-    name                = "plan-deadletter-belgiumcentral"
-    location            = azurerm_resource_group.rg.location
-    resource_group_name = azurerm_resource_group.rg.name
-    os_type             = "Linux"
-    sku_name            = "Y1" 
-}
+# resource "azurerm_service_plan" "plan_deadletter" {
+#     name                = "plan-deadletter-belgiumcentral"
+#     location            = azurerm_resource_group.rg.location
+#     resource_group_name = azurerm_resource_group.rg.name
+#     os_type             = "Linux"
+#     sku_name            = "Y1" 
+# }
 
-resource "azurerm_linux_function_app" "function_app" {
-  name = "funct-deadletter-belgiumcentral"
-  location = "belgiumcentral"
-  resource_group_name = azurerm_resource_group.rg.name
-  service_plan_id = azurerm_service_plan.plan_deadletter.id
-  storage_account_name = azurerm_storage_account.storage_account_function.name
-  storage_account_access_key = azurerm_storage_account.storage_account_function.primary_access_key
-  site_config {
-    always_on = false
-  }
-}
+# resource "azurerm_linux_function_app" "function_app" {
+#   name = "funct-deadletter-belgiumcentral"
+#   location = "belgiumcentral"
+#   resource_group_name = azurerm_resource_group.rg.name
+#   service_plan_id = azurerm_service_plan.plan_deadletter.id
+#   storage_account_name = azurerm_storage_account.storage_account_function.name
+#   storage_account_access_key = azurerm_storage_account.storage_account_function.primary_access_key
+#   site_config {
+#     always_on = false
+#   }
+# }
 
 #Azure service bus
 resource "azurerm_servicebus_namespace" "sb_transfer"{
