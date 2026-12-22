@@ -77,10 +77,10 @@ namespace Bank.Transaction.Api.Application.Features.Process
             var eventModel = new 
             { 
                 savedEntity.CorrelationId, 
-                savedEntity.Amount, 
-                entity.SourceAccount, 
-                entity.DestinationAccount, 
-                entity.CustomerId 
+                savedEntity.Amount,
+                savedEntity.SourceAccount,
+                savedEntity.DestinationAccount,
+                savedEntity.CustomerId 
             };
 
             await _serviceBus.Execute(eventModel, SendSubscriptionConstants.TRANSFER_INITIATED);
@@ -96,7 +96,7 @@ namespace Bank.Transaction.Api.Application.Features.Process
             { 
                 savedEntity.CorrelationId, 
                 savedEntity.Amount,
-                entity.CustomerId 
+                savedEntity.CustomerId 
             };
 
             // MS Notification

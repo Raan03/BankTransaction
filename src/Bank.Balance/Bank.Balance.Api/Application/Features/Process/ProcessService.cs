@@ -51,7 +51,7 @@ namespace Bank.Balance.Api.Application.Features.Process
 
             var savedEntity = await ProcessDatabase(entity);
 
-            var eventModel = new { entity.CorrelationId, entity.CustomerId };
+            var eventModel = new { savedEntity.CorrelationId, savedEntity.CustomerId };
 
             if (savedEntity.Id != 0)
             {
