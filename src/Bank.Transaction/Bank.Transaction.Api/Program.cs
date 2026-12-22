@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<DatabaseService>(opt =>
 {
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("TransactionSqlDb"));
+    opt.UseSqlServer(builder.Configuration.GetConnectionString("TransactionDb"));
 });
 
 builder.Services.AddScoped<IDatabaseService, DatabaseService>();

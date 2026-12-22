@@ -15,8 +15,11 @@ services:
       - "5000:5000"
     environment:
       - ASPNETCORE_URLS=http://*:5000
+      - ConnectionStrings__ServiceBus=${CONNECTIONSTRINGS_SERVICEBUS} 
     networks:
-      - default
+      default:
+        aliases:
+          - "bank.gateway.api"
 
   bank.transaction.api:
     image: ${DOCKER_REGISTRY-}banktransactionapi
@@ -29,8 +32,12 @@ services:
       - "5010:5010"
     environment:
       - ASPNETCORE_URLS=http://*:5010
+      - ConnectionStrings__ServiceBus=${CONNECTIONSTRINGS_SERVICEBUS} 
+      - ConnectionStrings__TransactionDb=${CONNECTIONSTRINGS_TRANSACTIONDB} 
     networks:
-      - default
+      default:
+        aliases:
+          - "bank.transaction.api"
 
   bank.balance.api:
     image: ${DOCKER_REGISTRY-}bankbalanceapi
@@ -43,8 +50,12 @@ services:
       - "5020:5020"
     environment:
       - ASPNETCORE_URLS=http://*:5020
+      - ConnectionStrings__ServiceBus=${CONNECTIONSTRINGS_SERVICEBUS} 
+      - ConnectionStrings__BalanceDb=${CONNECTIONSTRINGS_BALANCEDB} 
     networks:
-      - default
+      default:
+        aliases:
+          - "bank.balance.api"
 
   bank.transfer.api:
     image: ${DOCKER_REGISTRY-}banktransferapi
@@ -57,8 +68,12 @@ services:
       - "5030:5030"
     environment:
       - ASPNETCORE_URLS=http://*:5030
+      - ConnectionStrings__ServiceBus=${CONNECTIONSTRINGS_SERVICEBUS} 
+      - ConnectionStrings__TransferDb=${CONNECTIONSTRINGS_TRANSFERDB}
     networks:
-      - default
+      default:
+        aliases:
+          - "bank.transfer.api"
  
   bank.notification.api:
     image: ${DOCKER_REGISTRY-}banknotificationapi
@@ -71,13 +86,17 @@ services:
       - "5040:5040"
     environment:
       - ASPNETCORE_URLS=http://*:5040
+      - ConnectionStrings__ServiceBus=${CONNECTIONSTRINGS_SERVICEBUS} 
+      - ConnectionStrings__NotificationsDb=${CONNECTIONSTRINGS_NOTIFICATIONSDB}
     networks:
-      - default
+      default:
+        aliases:
+          - "bank.notification.api"
 
   bankgatewaymssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-bankgateway"
-    hostname: mssql-bankgateway
+    hostname: "mssql-bankgateway"
     environment: 
       - SA_PASSWORD=Test123!
       - ACCEPT_EULA=Y
@@ -85,12 +104,14 @@ services:
     ports:
       - "1000:1433"
     networks:
-      - default
+      default:
+        aliases:
+          - "mssql-bankgateway"
       
   transactionmssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-transaction"
-    hostname: mssql-transaction
+    hostname: "mssql-transaction"
     environment: 
       - SA_PASSWORD=Test123!
       - ACCEPT_EULA=Y
@@ -98,12 +119,14 @@ services:
     ports:
       - "2000:1433"
     networks:
-      - default
+      default:
+        aliases:
+          - "mssql-transaction"
 
   balancemssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-balance"
-    hostname: mssql-balance
+    hostname: "mssql-balance"
     environment: 
       - SA_PASSWORD=Test123!
       - ACCEPT_EULA=Y
@@ -111,12 +134,14 @@ services:
     ports:
       - "3000:1433"
     networks:
-      - default
+      default:
+        aliases:
+          - "mssql-balance"
        
   transfermssql:
     image: "mcr.microsoft.com/mssql/server"
     container_name: "mssql-transfer"
-    hostname: mssql-transfer
+    hostname: "mssql-transfer"
     environment: 
       - SA_PASSWORD=Test123!
       - ACCEPT_EULA=Y
@@ -124,7 +149,9 @@ services:
     ports:
       - "4000:1433"
     networks:
-      - default
+      default:
+        aliases:
+          - "mssql-transfer"
        
   cosmosdb:
     restart: always
@@ -157,6 +184,8 @@ services:
     networks:
       default:
         ipv4_address: 172.16.238.246
+        aliases:
+          - "azurecosmosemulator"
 
   servicebus:
     container_name: "servicebus-emulator"

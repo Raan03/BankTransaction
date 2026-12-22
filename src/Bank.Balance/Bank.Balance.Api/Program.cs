@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<DatabaseService>(opt =>
 {
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("BalanceSqlDb"));
+    opt.UseSqlServer(builder.Configuration.GetConnectionString("BalanceDb"));
 });
 
 builder.Services.AddScoped<IDatabaseService, DatabaseService>();
