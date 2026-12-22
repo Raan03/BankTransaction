@@ -1,4 +1,7 @@
 using Bank.Transaction.Api.Application.Database;
+using Bank.Transaction.Api.Application.Features.Handlers;
+using Bank.Transaction.Api.Application.Features.Process;
+using Bank.Transaction.Api.External.ServiceBusReceive;
 using Bank.Transaction.Api.Persistence.Database;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +15,10 @@ builder.Services.AddDbContext<DatabaseService>(opt =>
 });
 
 builder.Services.AddScoped<IDatabaseService, DatabaseService>();
+builder.Services.AddScoped<IProcessService, ProcessService>();
+
+builder.Services.AddHostedService<ServiceBusReceiveService>();
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(ProcessHandler).Assembly));
 
 var app = builder.Build();
 
