@@ -44,7 +44,7 @@ namespace Bank.Transaction.Api.Application.Features.Process
             }
         }
 
-        public async Task<TransactionEntity> ProcessDatabase(TransactionEntity entity)
+        private async Task<TransactionEntity> ProcessDatabase(TransactionEntity entity)
         {
             var existingEntity = await _databaseService.Transactions.FirstOrDefaultAsync(e => e.CorrelationId == entity.CorrelationId);
 
@@ -69,12 +69,38 @@ namespace Bank.Transaction.Api.Application.Features.Process
 
         private async Task BalanceConfirmed(string message)
         {
-            throw new NotImplementedException();
+            var entity = JsonConvert.DeserializeObject<TransactionEntity>(message);
+            entity.CurrentState = CurrentStateConstants.PENDING;
+
+            var savedEntity = await ProcessDatabase(entity);
+
+            var eventModel = new 
+            { 
+                savedEntity.CorrelationId, 
+                savedEntity.Amount, 
+                entity.SourceAccount, 
+                entity.DestinationAccount, 
+                entity.CustomerId 
+            };
+
+            await _serviceBus.Execute(eventModel, SendSubscriptionConstants.TRANSFER_INITIATED);
         }
 
         private async Task BalanceFailed(string message)
         {
-            throw new NotImplementedException();
+            var entity = JsonConvert.DeserializeObject<TransactionEntity>(message);
+            entity.CurrentState = CurrentStateConstants.CANCELED;
+
+            var savedEntity = await ProcessDatabase(entity);
+            var eventModel = new 
+            { 
+                savedEntity.CorrelationId, 
+                savedEntity.Amount,
+                entity.CustomerId 
+            };
+
+            // MS Notification
+            await _serviceBus.Execute(eventModel, SendSubscriptionConstants.TRANSFER_FAILED_BALANCE);
         }
 
         private async Task TransactionInitiated(string message)
