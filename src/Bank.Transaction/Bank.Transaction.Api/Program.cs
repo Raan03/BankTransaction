@@ -23,4 +23,9 @@ builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(Pro
 
 var app = builder.Build();
 
+// make sure DB exists on first run
+using var scoped = app.Services.CreateScope();
+var db = scoped.ServiceProvider.GetRequiredService<IDatabaseService>();
+await db.Database.EnsureCreatedAsync();
+
 app.Run();

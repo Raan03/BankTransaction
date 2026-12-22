@@ -17,4 +17,9 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
+// make sure DB exists on first run
+using var scoped = app.Services.CreateScope();
+var db = scoped.ServiceProvider.GetRequiredService<IDatabaseService>();
+await db.Database.EnsureCreatedAsync();
+
 app.Run();

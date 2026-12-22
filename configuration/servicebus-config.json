@@ -2,7 +2,7 @@
     "UserConfig": {
         "Namespaces": [
             {
-                "Name": "rg-transfer-belgiumcentral",
+                "Name": "sbemulatorns",
                 "Queues": [
                     {
                         "Name": "queue.1",
@@ -45,7 +45,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "balance-confirmed",
                                                 "MessageId": "msgid1",
@@ -75,7 +75,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "balance-failed",
                                                 "MessageId": "msgid1",
@@ -105,7 +105,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "balance-initiated",
                                                 "MessageId": "msgid1",
@@ -135,7 +135,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transaction-completed",
                                                 "MessageId": "msgid1",
@@ -165,7 +165,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transaction-failed",
                                                 "MessageId": "msgid1",
@@ -195,14 +195,8 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
-                                                "CorrelationId": "id1",
-                                                "Label": "transaction-initiated",
-                                                "MessageId": "msgid1",
-                                                "ReplyTo": "someQueue",
-                                                "ReplyToSessionId": "sessionId",
-                                                "SessionId": "session1",
-                                                "To": "xyz"
+                                                "ContentType": "application/json",
+                                                "Label": "transaction-initiated"
                                             }
                                         }
                                     }
@@ -225,7 +219,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transfer-confirmed",
                                                 "MessageId": "msgid1",
@@ -255,7 +249,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transfer-confirmed-balance",
                                                 "MessageId": "msgid1",
@@ -285,7 +279,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transfer-failed",
                                                 "MessageId": "msgid1",
@@ -315,7 +309,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transfer-failed-balance",
                                                 "MessageId": "msgid1",
@@ -345,7 +339,7 @@
                                         "Properties": {
                                             "FilterType": "Correlation",
                                             "CorrelationFilter": {
-                                                "ContentType": "application/text",
+                                                "ContentType": "application/json",
                                                 "CorrelationId": "id1",
                                                 "Label": "transfer-initiated",
                                                 "MessageId": "msgid1",

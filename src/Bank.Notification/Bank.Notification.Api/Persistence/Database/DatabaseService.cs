@@ -8,12 +8,14 @@ namespace Bank.Notification.Api.Persistence.Database
     {
         private readonly CosmosClient _cosmosClient;
         private readonly Container _container;
+        private readonly string databaseName;
+        private readonly string containerName;
 
         public DatabaseService(IConfiguration configuration)
         {
             string connectionstring = configuration.GetConnectionString("NotificationsDb") ?? throw new InvalidDataException("Notifications Connection string not set.");
-            string database = configuration.GetSection("CosmosDb").GetValue<string>("Database") ?? throw new InvalidDataException("Notifications Db name not set.");
-            string containerName = configuration.GetSection("CosmosDb").GetValue<string>("Container") ?? throw new InvalidDataException("Notifications container name not set.");
+            databaseName = configuration.GetSection("CosmosDb").GetValue<string>("Database") ?? throw new InvalidDataException("Notifications Db name not set.");
+            containerName = configuration.GetSection("CosmosDb").GetValue<string>("Container") ?? throw new InvalidDataException("Notifications container name not set.");
 
             _cosmosClient = new CosmosClient(connectionstring, new CosmosClientOptions
             {
@@ -27,7 +29,7 @@ namespace Bank.Notification.Api.Persistence.Database
                     return new HttpClient(httpMessageHandler);
                 }   
             });
-            _container = _cosmosClient.GetContainer(database, containerName);
+            _container = _cosmosClient.GetContainer(databaseName, containerName);
         }
 
         public async Task<bool> AddAsync(NotificationEntity entity)
@@ -57,6 +59,12 @@ namespace Bank.Notification.Api.Persistence.Database
             }
 
             return list;
+        }
+
+        public void EnsureDatabaseExists()
+        {
+            _cosmosClient.CreateDatabaseIfNotExistsAsync(databaseName);
+            _cosmosClient.GetDatabase(databaseName).CreateContainerIfNotExistsAsync(new ContainerProperties { Id = containerName, PartitionKeyPath = "/correlationId" });
         }
     }
 }
