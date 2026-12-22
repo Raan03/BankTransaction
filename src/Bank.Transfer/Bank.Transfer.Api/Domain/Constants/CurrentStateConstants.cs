@@ -2,6 +2,6 @@
 {
     public static class CurrentStateConstants
     {
-        public const string PENDING = "Pending";
+        public const string COMPLETE = "Complete";
     }
 }

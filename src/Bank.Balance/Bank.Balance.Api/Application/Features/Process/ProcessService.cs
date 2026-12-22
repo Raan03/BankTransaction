@@ -36,12 +36,18 @@ namespace Bank.Balance.Api.Application.Features.Process
 
         private async Task TransferConfirmedBalance(string message)
         {
-            throw new NotImplementedException();
+            var entity = JsonConvert.DeserializeObject<BalanceEntity>(message);
+            entity.CurrentState = CurrentStateConstants.COMPLETED;
+
+            await ProcessDatabase(entity);
         }
 
         private async Task TransferFailedBalance(string message)
         {
-            throw new NotImplementedException();
+            var entity = JsonConvert.DeserializeObject<BalanceEntity>(message);
+            entity.CurrentState = CurrentStateConstants.CANCELED;
+
+            await ProcessDatabase(entity);
         }
 
         private async Task BalanceInitiated(string message)
